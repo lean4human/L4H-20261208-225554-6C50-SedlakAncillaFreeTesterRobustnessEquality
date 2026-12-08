@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Trace one forces positive rank. Arbitrary kernels are allowed and inverse-square-root conjugation is taken on the support. Rank one recovers Proposition 16. At weight zero the original pair itself must be compatible. At weight one the joint witness and its two marginals can supply all noise.",
+      "clause": "finite-input-output-and-outcomes",
+      "conclusion": "Each such choice is within the scope of the same robustness comparison.",
+      "definitions": "An orthonormal basis identifies each Hilbert space with complex coordinates, and a finite type labels each family of effects.",
+      "dependencies": "Section II.A Definition 1, §II.B Proposition 1 and Definition 3, §II.C Proposition 3, §III.B Definition 6, §IV.B Definitions 8 and 9, and §VI.A Definition 13 supply the original definitions. Lean uses finite sums, matrix positivity, trace, Kronecker products, matrix rank and the real infimum.",
+      "hypotheses": "Fintype gives enumeration for matrix sums and Nonempty excludes zero dimensions and empty outcome sets.",
+      "nonvacuity": "In every positive input dimension a rank-one projector is a density matrix, and placing the output identity at one outcome constructs a POVM for each nonempty outcome set. A joint witness concentrated at one outcome pair gives weight one. Positivity, trace and normalization bound each noise and joint effect, so closedness and projection give an attained minimum.",
+      "quantifiers": "All positive finite dimensions and both positive finite outcome counts occur in the outer universal quantifier.",
+      "scope_and_credit": "Michal Sedlák, Daniel Reitzner, Giulio Chiribella and Mário Ziman posed the common-normalization question at the end of §VI.C in arXiv:1511.00976v2. Their Proposition 15 establishes the upper bound and Proposition 16 handles a common pure state. TrureTuring issue #23653 gives the full argument and PR #23794 records its Lean formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one forces positive rank. Arbitrary kernels are allowed and inverse-square-root conjugation is taken on the support. Rank one recovers Proposition 16. At weight zero the original pair itself must be compatible. At weight one the joint witness and its two marginals can supply all noise.",
+      "clause": "density-and-output-povms",
+      "conclusion": "The premises give physically valid signal families on the shared input and output dimensions.",
+      "definitions": "IsDensity expands to semidefinite positivity and trace one. Both POVM premises require effectwise positivity and identity normalization.",
+      "dependencies": "Section II.A Definition 1, §II.B Proposition 1 and Definition 3, §II.C Proposition 3, §III.B Definition 6, §IV.B Definitions 8 and 9, and §VI.A Definition 13 supply the original definitions. Lean uses finite sums, matrix positivity, trace, Kronecker products, matrix rank and the real infimum.",
+      "hypotheses": "The input state may be pure or mixed and may have a nontrivial kernel.",
+      "nonvacuity": "In every positive input dimension a rank-one projector is a density matrix, and placing the output identity at one outcome constructs a POVM for each nonempty outcome set. A joint witness concentrated at one outcome pair gives weight one. Positivity, trace and normalization bound each noise and joint effect, so closedness and projection give an attained minimum.",
+      "quantifiers": "One input density matrix and two independently selected output POVMs are universally quantified.",
+      "scope_and_credit": "Michal Sedlák, Daniel Reitzner, Giulio Chiribella and Mário Ziman posed the common-normalization question at the end of §VI.C in arXiv:1511.00976v2. Their Proposition 15 establishes the upper bound and Proposition 16 handles a common pure state. TrureTuring issue #23653 gives the full argument and PR #23794 records its Lean formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one forces positive rank. Arbitrary kernels are allowed and inverse-square-root conjugation is taken on the support. Rank one recovers Proposition 16. At weight zero the original pair itself must be compatible. At weight one the joint witness and its two marginals can supply all noise.",
+      "clause": "ancilla-free-common-state",
+      "conclusion": "The left-hand real value applies to these two product tester families.",
+      "definitions": "Proposition 3 characterizes precisely these product effects by ancilla-free realizability.",
+      "dependencies": "Section II.A Definition 1, §II.B Proposition 1 and Definition 3, §II.C Proposition 3, §III.B Definition 6, §IV.B Definitions 8 and 9, and §VI.A Definition 13 supply the original definitions. Lean uses finite sums, matrix positivity, trace, Kronecker products, matrix rank and the real infimum.",
+      "hypotheses": "The same ρ occurs in both signal tensors, as required by the opening paragraph of §VI.",
+      "nonvacuity": "In every positive input dimension a rank-one projector is a density matrix, and placing the output identity at one outcome constructs a POVM for each nonempty outcome set. A joint witness concentrated at one outcome pair gives weight one. Positivity, trace and normalization bound each noise and joint effect, so closedness and projection give an attained minimum.",
+      "quantifiers": "For each outcome index, the effect uses its corresponding output matrix and the same universally bound state ρ.",
+      "scope_and_credit": "Michal Sedlák, Daniel Reitzner, Giulio Chiribella and Mário Ziman posed the common-normalization question at the end of §VI.C in arXiv:1511.00976v2. Their Proposition 15 establishes the upper bound and Proposition 16 handles a common pure state. TrureTuring issue #23653 gives the full argument and PR #23794 records its Lean formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one forces positive rank. Arbitrary kernels are allowed and inverse-square-root conjugation is taken on the support. Rank one recovers Proposition 16. At weight zero the original pair itself must be compatible. At weight one the joint witness and its two marginals can supply all noise.",
+      "clause": "tester-positivity-and-normalization",
+      "conclusion": "The witnesses may use arbitrary positive effect operators subject to their stated normalization and the later marginal constraints.",
+      "definitions": "The identity on the output is tensored with the chosen input density matrix, as in Definition 1 and Eq. (6).",
+      "dependencies": "Section II.A Definition 1, §II.B Proposition 1 and Definition 3, §II.C Proposition 3, §III.B Definition 6, §IV.B Definitions 8 and 9, and §VI.A Definition 13 supply the original definitions. Lean uses finite sums, matrix positivity, trace, Kronecker products, matrix rank and the real infimum.",
+      "hypotheses": "The normalization states of both noise testers and the joint tester enter their separate IsTester predicates.",
+      "nonvacuity": "In every positive input dimension a rank-one projector is a density matrix, and placing the output identity at one outcome constructs a POVM for each nonempty outcome set. A joint witness concentrated at one outcome pair gives weight one. Positivity, trace and normalization bound each noise and joint effect, so closedness and projection give an attained minimum.",
+      "quantifiers": "For each witness family every effect is positive and there exists a density matrix witnessing its normalization.",
+      "scope_and_credit": "Michal Sedlák, Daniel Reitzner, Giulio Chiribella and Mário Ziman posed the common-normalization question at the end of §VI.C in arXiv:1511.00976v2. Their Proposition 15 establishes the upper bound and Proposition 16 handles a common pure state. TrureTuring issue #23653 gives the full argument and PR #23794 records its Lean formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one forces positive rank. Arbitrary kernels are allowed and inverse-square-root conjugation is taken on the support. Rank one recovers Proposition 16. At weight zero the original pair itself must be compatible. At weight one the joint witness and its two marginals can supply all noise.",
+      "clause": "separate-tester-noises-and-marginals",
+      "conclusion": "The row sums represent the first mixture and the column sums represent the second mixture at that same noise weight.",
+      "definitions": "Definition 6 uses the two margins of a single joint family. Definition 8 applies this to the two noisy mixtures.",
+      "dependencies": "Section II.A Definition 1, §II.B Proposition 1 and Definition 3, §II.C Proposition 3, §III.B Definition 6, §IV.B Definitions 8 and 9, and §VI.A Definition 13 supply the original definitions. Lean uses finite sums, matrix positivity, trace, Kronecker products, matrix rank and the real infimum.",
+      "hypotheses": "Each noise has the same outcome type as its signal family and the joint family is indexed by outcome pairs.",
+      "nonvacuity": "In every positive input dimension a rank-one projector is a density matrix, and placing the output identity at one outcome constructs a POVM for each nonempty outcome set. A joint witness concentrated at one outcome pair gives weight one. Positivity, trace and normalization bound each noise and joint effect, so closedness and projection give an attained minimum.",
+      "quantifiers": "At a fixed real weight there exist two separate noise testers and one joint tester, with an equation for every outcome in either family.",
+      "scope_and_credit": "Michal Sedlák, Daniel Reitzner, Giulio Chiribella and Mário Ziman posed the common-normalization question at the end of §VI.C in arXiv:1511.00976v2. Their Proposition 15 establishes the upper bound and Proposition 16 handles a common pure state. TrureTuring issue #23653 gives the full argument and PR #23794 records its Lean formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one forces positive rank. Arbitrary kernels are allowed and inverse-square-root conjugation is taken on the support. Rank one recovers Proposition 16. At weight zero the original pair itself must be compatible. At weight one the joint witness and its two marginals can supply all noise.",
+      "clause": "canonical-povms-in-support-coordinates",
+      "conclusion": "The right-hand real value is the POVM robustness of the two canonical families in those coordinates.",
+      "definitions": "The conjugation of Eq. (8b) contains ρ to the power minus one half on both sides. On the support its product with ρ between the two factors is the identity.",
+      "dependencies": "Section II.A Definition 1, §II.B Proposition 1 and Definition 3, §II.C Proposition 3, §III.B Definition 6, §IV.B Definitions 8 and 9, and §VI.A Definition 13 supply the original definitions. Lean uses finite sums, matrix positivity, trace, Kronecker products, matrix rank and the real infimum.",
+      "hypotheses": "The trace-one positive semidefinite state has nonzero rank, and an orthonormal support basis gives the coordinate type Fin ρ.rank.",
+      "nonvacuity": "In every positive input dimension a rank-one projector is a density matrix, and placing the output identity at one outcome constructs a POVM for each nonempty outcome set. A joint witness concentrated at one outcome pair gives weight one. Positivity, trace and normalization bound each noise and joint effect, so closedness and projection give an attained minimum.",
+      "quantifiers": "Every output effect is paired with the identity on the same rank-dimensional support.",
+      "scope_and_credit": "Michal Sedlák, Daniel Reitzner, Giulio Chiribella and Mário Ziman posed the common-normalization question at the end of §VI.C in arXiv:1511.00976v2. Their Proposition 15 establishes the upper bound and Proposition 16 handles a common pure state. TrureTuring issue #23653 gives the full argument and PR #23794 records its Lean formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one forces positive rank. Arbitrary kernels are allowed and inverse-square-root conjugation is taken on the support. Rank one recovers Proposition 16. At weight zero the original pair itself must be compatible. At weight one the joint witness and its two marginals can supply all noise.",
+      "clause": "povm-noise-and-joint-model",
+      "conclusion": "Both noisy measurement families are marginals of the joint POVM, as required for Definition 13.",
+      "definitions": "Each measurement witness is positive and normalized by the identity on the same complex Hilbert space.",
+      "dependencies": "Section II.A Definition 1, §II.B Proposition 1 and Definition 3, §II.C Proposition 3, §III.B Definition 6, §IV.B Definitions 8 and 9, and §VI.A Definition 13 supply the original definitions. Lean uses finite sums, matrix positivity, trace, Kronecker products, matrix rank and the real infimum.",
+      "hypotheses": "The common scalar weight is applied to separate noise families with the prescribed respective outcomes.",
+      "nonvacuity": "In every positive input dimension a rank-one projector is a density matrix, and placing the output identity at one outcome constructs a POVM for each nonempty outcome set. A joint witness concentrated at one outcome pair gives weight one. Positivity, trace and normalization bound each noise and joint effect, so closedness and projection give an attained minimum.",
+      "quantifiers": "For every feasible weight the measurement predicate quantifies two arbitrary noise POVMs and a single joint POVM.",
+      "scope_and_credit": "Michal Sedlák, Daniel Reitzner, Giulio Chiribella and Mário Ziman posed the common-normalization question at the end of §VI.C in arXiv:1511.00976v2. Their Proposition 15 establishes the upper bound and Proposition 16 handles a common pure state. TrureTuring issue #23653 gives the full argument and PR #23794 records its Lean formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one forces positive rank. Arbitrary kernels are allowed and inverse-square-root conjugation is taken on the support. Rank one recovers Proposition 16. At weight zero the original pair itself must be compatible. At weight one the joint witness and its two marginals can supply all noise.",
+      "clause": "least-tester-noise",
+      "conclusion": "The infimum is the minimum because the feasible set is the projection of a closed bounded set of finite-dimensional witness tuples.",
+      "definitions": "Definition 9 takes the least common mixing probability for the compatibility predicate of Definition 8.",
+      "dependencies": "Section II.A Definition 1, §II.B Proposition 1 and Definition 3, §II.C Proposition 3, §III.B Definition 6, §IV.B Definitions 8 and 9, and §VI.A Definition 13 supply the original definitions. Lean uses finite sums, matrix positivity, trace, Kronecker products, matrix rank and the real infimum.",
+      "hypotheses": "A joint tester concentrated on one pair and its marginals show feasibility at weight one.",
+      "nonvacuity": "In every positive input dimension a rank-one projector is a density matrix, and placing the output identity at one outcome constructs a POVM for each nonempty outcome set. A joint witness concentrated at one outcome pair gives weight one. Positivity, trace and normalization bound each noise and joint effect, so closedness and projection give an attained minimum.",
+      "quantifiers": "The real infimum ranges over every feasible weight in the closed unit interval.",
+      "scope_and_credit": "Michal Sedlák, Daniel Reitzner, Giulio Chiribella and Mário Ziman posed the common-normalization question at the end of §VI.C in arXiv:1511.00976v2. Their Proposition 15 establishes the upper bound and Proposition 16 handles a common pure state. TrureTuring issue #23653 gives the full argument and PR #23794 records its Lean formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one forces positive rank. Arbitrary kernels are allowed and inverse-square-root conjugation is taken on the support. Rank one recovers Proposition 16. At weight zero the original pair itself must be compatible. At weight one the joint witness and its two marginals can supply all noise.",
+      "clause": "least-measurement-noise",
+      "conclusion": "A joint POVM concentrated on one outcome pair provides a weight-one witness. Its projected feasible set is nonempty compact and has the same infimum and minimum.",
+      "definitions": "Definition 13 takes the smallest noise weight for which these measurement mixtures are compatible.",
+      "dependencies": "Section II.A Definition 1, §II.B Proposition 1 and Definition 3, §II.C Proposition 3, §III.B Definition 6, §IV.B Definitions 8 and 9, and §VI.A Definition 13 supply the original definitions. Lean uses finite sums, matrix positivity, trace, Kronecker products, matrix rank and the real infimum.",
+      "hypotheses": "Identity normalization bounds each positive witness effect by the identity. Closed marginal equations and compactness of [0,1] bound and close the tuple space.",
+      "nonvacuity": "In every positive input dimension a rank-one projector is a density matrix, and placing the output identity at one outcome constructs a POVM for each nonempty outcome set. A joint witness concentrated at one outcome pair gives weight one. Positivity, trace and normalization bound each noise and joint effect, so closedness and projection give an attained minimum.",
+      "quantifiers": "For the canonical pair the real infimum ranges over exactly the feasible weights in the closed unit interval.",
+      "scope_and_credit": "Michal Sedlák, Daniel Reitzner, Giulio Chiribella and Mário Ziman posed the common-normalization question at the end of §VI.C in arXiv:1511.00976v2. Their Proposition 15 establishes the upper bound and Proposition 16 handles a common pure state. TrureTuring issue #23653 gives the full argument and PR #23794 records its Lean formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one forces positive rank. Arbitrary kernels are allowed and inverse-square-root conjugation is taken on the support. Rank one recovers Proposition 16. At weight zero the original pair itself must be compatible. At weight one the joint witness and its two marginals can supply all noise.",
+      "clause": "equality-direction",
+      "conclusion": "The proposition is the equality as asked in §VI.C, with both inequality directions needed for a positive resolution.",
+      "definitions": "The real numbers compared are the two robustness measures defined with independent admissible noise objects.",
+      "dependencies": "Section II.A Definition 1, §II.B Proposition 1 and Definition 3, §II.C Proposition 3, §III.B Definition 6, §IV.B Definitions 8 and 9, and §VI.A Definition 13 supply the original definitions. Lean uses finite sums, matrix positivity, trace, Kronecker products, matrix rank and the real infimum.",
+      "hypotheses": "Section VI retains the common normalization state, and §VI.C extends the question from the pure case to the ancilla-free class.",
+      "nonvacuity": "In every positive input dimension a rank-one projector is a density matrix, and placing the output identity at one outcome constructs a POVM for each nonempty outcome set. A joint witness concentrated at one outcome pair gives weight one. Positivity, trace and normalization bound each noise and joint effect, so closedness and projection give an attained minimum.",
+      "quantifiers": "The equality lies under every finite-dimensional choice of state and all choices of two output POVMs.",
+      "scope_and_credit": "Michal Sedlák, Daniel Reitzner, Giulio Chiribella and Mário Ziman posed the common-normalization question at the end of §VI.C in arXiv:1511.00976v2. Their Proposition 15 establishes the upper bound and Proposition 16 handles a common pure state. TrureTuring issue #23653 gives the full argument and PR #23794 records its Lean formalization.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f7844baf366e95a9722e9eed36975c41912c9a0695f7a8c0ed585fd496cdc8a",
+  "repository": "lean4human/L4H-20261208-225554-6C50-SedlakAncillaFreeTesterRobustnessEquality",
+  "reviewer_operation": "site-review-oMIq_U_zumgHpAvQqtjAwvaNDVXX9CnXm3N1q7ta08A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four named authors and the complete question are confirmed in arXiv:1511.00976v2, §VI.C, printed p. 11 and TeX line 807. Section VI begins by fixing a common state (line 758). Proposition 3 covers every ancilla-free tester in this scope. The normalization and marginal clauses account for every witness in Definitions 1, 6, 8, 9 and 13, allowing arbitrary tester noise and arbitrary POVM noise. Eq. (8b) reduces the canonical effects to the identity tensor factor on the support. Every density matrix has positive rank, allowing singular states. The sets of witnesses with weights in [0,1] are closed and bounded by positivity and normalization. Projection preserves compactness, and weight one is feasible using a single outcome pair. Taking each infimum therefore reproduces the stated minimum. The frozen English and Chinese statements agree on the hypotheses and the equality.",
+  "source_digest": "d5c4a76add0f47e9b58c4bcb78dc8421f058e10ec1a8efc34d7452160a9fa0d0",
+  "target_id": "proposition"
+}
