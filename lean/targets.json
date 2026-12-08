@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-225554-6C50-SedlakAncillaFreeTesterRobustnessEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $Y$ and $X$ be finite-dimensional complex output and input Hilbert spaces for a single time step. Take any density matrix $\\rho$ on $X$ and any two finite positive operator-valued measures (POVMs) $M=(M_a)_{a\\in J}$ and $N=(N_b)_{b\\in K}$ on $Y$. By Proposition 3, the ancilla-free testers with this common normalization state have effects $A_a=M_a\\otimes\\rho$ and $B_b=N_b\\otimes\\rho$. With $r=\\operatorname{rank}\\rho$, the canonical POVMs on $Y\\otimes\\operatorname{supp}\\rho$ have effects $P_a=M_a\\otimes I_r$ and $Q_b=N_b\\otimes I_r$ in support coordinates, by the conjugation in Eq. (8b).\n\nFor every such pair, does the equality asked in §VI.C hold?\n\n$$\nR_{\\mathrm{t}}(A,B)=R_{\\mathrm{m}}(P,Q).\n$$",
+          "title": "Do common-normalization ancilla-free testers have the robustness of their canonical POVMs?",
+          "value": "This equality would let one evaluate the robustness of a pair of ancilla-free process tests through their associated measurements. It resolves whether general tester noise can reduce the required mixing weight when both tests use the same input state."
+        },
+        "zh": {
+          "statement": "设 $Y$ 和 $X$ 分别为单步过程的有限维复输出和输入希尔伯特空间。任取 $X$ 上的密度矩阵 $\\rho$ 及 $Y$ 上的两个有限正算子值测量（POVM）$M=(M_a)_{a\\in J}$ 和 $N=(N_b)_{b\\in K}$。由命题 3，共享这一归一化态的无辅助系统测试器具有效应算子 $A_a=M_a\\otimes\\rho$ 和 $B_b=N_b\\otimes\\rho$。令 $r=\\operatorname{rank}\\rho$。由式（8b）的共轭公式，在支撑空间的坐标下，$Y\\otimes\\operatorname{supp}\\rho$ 上的规范 POVM 的效应算子为 $P_a=M_a\\otimes I_r$ 和 $Q_b=N_b\\otimes I_r$。\n\n对于每一对这样的测试器，第 VI.C 节所问的下列等式是否成立？\n\n$$\nR_{\\mathrm{t}}(A,B)=R_{\\mathrm{m}}(P,Q).\n$$",
+          "title": "具有共同归一化态的无辅助系统量子测试器，其鲁棒性是否等于规范 POVM 的鲁棒性？",
+          "value": "该等式若成立，则可借助对应的测量来求一对无辅助系统过程测试器的鲁棒性。它回答了两项测试采用相同输入态时，允许任意测试器噪声能否降低所需混合权重。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michal Sedlák",
+          "Daniel Reitzner",
+          "Giulio Chiribella",
+          "Mário Ziman"
+        ],
+        "locator": "arXiv:1511.00976v2, §VI.C, p. 11, final sentence after Proposition 16, ti_pra_07.tex line 807. The common normalization scope is stated at the start of §VI (line 758).",
+        "path": "README.md",
+        "prior_credit": "Sedlák, Reitzner, Chiribella and Ziman proved the common-state upper bound (Proposition 15) and equality in the pure common-state case (Proposition 16 and Appendix I). TrureTuring recorded the full partial-trace and compression argument in issue #23653 and formalized it in PR #23794 (commit attribution: loning). The cited Lean result treats arbitrary finite-dimensional common normalization states.",
+        "revision": "8d4cda91e4db9ecc9023d3640f619c3913ae1cf2",
+        "sha256": "d5c4a76add0f47e9b58c4bcb78dc8421f058e10ec1a8efc34d7452160a9fa0d0"
+      },
+      "state": "preparing",
+      "target_digest": "e2943afd9bc774a614360163d5eeb83e2d5f33a5dac533f5964ef0b440b3aa9a"
+    }
+  }
 }
