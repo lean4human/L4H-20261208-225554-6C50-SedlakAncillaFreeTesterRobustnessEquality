@@ -1,0 +1,132 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The input and output dimensions and the two finite outcome counts are positive.",
+      "id": "finite-input-output-and-outcomes",
+      "lean_fragment": "∀ (y x j k : Type) [Fintype y] [DecidableEq y] [Fintype x] [DecidableEq x]\n    [Fintype j] [DecidableEq j] [Fintype k] [DecidableEq k]\n    [Nonempty y] [Nonempty x] [Nonempty j] [Nonempty k]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix $\\rho$ is positive semidefinite with trace one, and both $M$ and $N$ consist of positive semidefinite effects summing to $I_Y$.",
+      "id": "density-and-output-povms",
+      "lean_fragment": "IsDensity ρ → ((∀ u, (m u).PosSemidef) ∧ ∑ u, m u = 1) →\n    ((∀ v, (n v).PosSemidef) ∧ ∑ v, n v = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "have effects $A_a=M_a\\otimes\\rho$ and $B_b=N_b\\otimes\\rho$.",
+      "id": "ancilla-free-common-state",
+      "lean_fragment": "testerRobustness (fun u => Matrix.kronecker (m u) ρ)\n        (fun v => Matrix.kronecker (n v) ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A tester on the same input and output spaces has positive semidefinite effects summing to $I_Y\\otimes\\sigma$ for some density matrix $\\sigma$.",
+      "id": "tester-positivity-and-normalization",
+      "lean_fragment": "(∀ u, (a u).PosSemidef) ∧\n    ∃ σ : Matrix x x ℂ, IsDensity σ ∧ ∑ u, a u = Matrix.kronecker 1 σ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which there exist separate noise testers",
+      "id": "separate-tester-noises-and-marginals",
+      "lean_fragment": "IsTester e ∧ IsTester f ∧ IsTester c ∧\n      (∀ u, ∑ v, c (u, v) = (1 - weight) • a u + weight • e u) ∧\n      (∀ v, ∑ u, c (u, v) = (1 - weight) • b v + weight • f v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the canonical POVMs on $Y\\otimes\\operatorname{supp}\\rho$ have effects $P_a=M_a\\otimes I_r$ and $Q_b=N_b\\otimes I_r$ in support coordinates",
+      "id": "canonical-povms-in-support-coordinates",
+      "lean_fragment": "povmRobustness (fun u => Matrix.kronecker (m u)\n        (1 : Matrix (Fin ρ.rank) (Fin ρ.rank) ℂ))\n        (fun v => Matrix.kronecker (n v) (1 : Matrix (Fin ρ.rank) (Fin ρ.rank) ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the same equations use noise and joint POVMs on $Y\\otimes\\operatorname{supp}\\rho$, each with effects summing to the identity.",
+      "id": "povm-noise-and-joint-model",
+      "lean_fragment": "((∀ u, (e u).PosSemidef) ∧ ∑ u, e u = 1) ∧\n    ((∀ v, (f v).PosSemidef) ∧ ∑ v, f v = 1) ∧\n    ((∀ uv, (g uv).PosSemidef) ∧ ∑ uv, g uv = 1) ∧\n      (∀ u, ∑ v, g (u, v) = (1 - weight) • p u + weight • e u) ∧\n      (∀ v, ∑ u, g (u, v) = (1 - weight) • q v + weight • f v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The value $R_{\\mathrm{t}}(A,B)$ is the least $\\lambda\\in[0,1]$",
+      "id": "least-tester-noise",
+      "lean_fragment": "sInf {weight : ℝ | 0 ≤ weight ∧ weight ≤ 1 ∧ TesterCompatibleAt weight a b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The finite-dimensional feasible sets are nonempty and compact. Lean takes their infima, which give the same values as the source's minima.",
+      "id": "least-measurement-noise",
+      "lean_fragment": "sInf {weight : ℝ | 0 ≤ weight ∧ weight ≤ 1 ∧ POVMCompatibleAt weight p q}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_{\\mathrm{t}}(A,B)=R_{\\mathrm{m}}(P,Q).",
+      "id": "equality-direction",
+      "lean_fragment": "testerRobustness (fun u => Matrix.kronecker (m u) ρ)\n        (fun v => Matrix.kronecker (n v) ρ) =\n      povmRobustness",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8d4cda91e4db9ecc9023d3640f619c3913ae1cf2",
+  "reading": {
+    "en": {
+      "contribution": "The target compares the two robustness values for every pair of one-step ancilla-free testers sharing a finite-dimensional input state, including mixed and singular states.",
+      "credit": "Michal Sedlák, Daniel Reitzner, Giulio Chiribella and Mário Ziman posed the question in arXiv:1511.00976v2, §VI.C. They proved the general common-state upper bound in Proposition 15 and the common pure-state equality in Proposition 16 and Appendix I. TrureTuring issue #23653 and PR #23794 record the full proof and its Lean formalization. The upstream formalization commit is attributed to loning.",
+      "motivation": "A shared input state isolates the effects of the output measurements on tester incompatibility. The canonical measurement implementation bounds how much noise is needed, and the question asks whether arbitrary tester noise can improve on that bound for ancilla-free tests.",
+      "statement": "Let $Y$ and $X$ be finite-dimensional complex output and input Hilbert spaces for a single time step. Take any density matrix $\\rho$ on $X$ and any two finite positive operator-valued measures (POVMs) $M=(M_a)_{a\\in J}$ and $N=(N_b)_{b\\in K}$ on $Y$. By Proposition 3, the ancilla-free testers with this common normalization state have effects $A_a=M_a\\otimes\\rho$ and $B_b=N_b\\otimes\\rho$. With $r=\\operatorname{rank}\\rho$, the canonical POVMs on $Y\\otimes\\operatorname{supp}\\rho$ have effects $P_a=M_a\\otimes I_r$ and $Q_b=N_b\\otimes I_r$ in support coordinates, by the conjugation in Eq. (8b).\n\nFor every such pair, does the equality asked in §VI.C hold?\n\n$$\nR_{\\mathrm{t}}(A,B)=R_{\\mathrm{m}}(P,Q).\n$$",
+      "title": "Do common-normalization ancilla-free testers have the robustness of their canonical POVMs?"
+    },
+    "zh": {
+      "contribution": "题目对任意共享有限维归一化态的单步无辅助系统测试器比较两种鲁棒性，覆盖纯态、混态和不满秩的态。",
+      "credit": "Michal Sedlák、Daniel Reitzner、Giulio Chiribella 和 Mário Ziman 在 arXiv:1511.00976v2 第 VI.C 节提出原问，并在命题 15 证明共同态上界，在命题 16 和附录 I 证明共同纯态的等式。TrureTuring 议题 #23653 和 PR #23794 分别记录完整证明与 Lean 形式化。上游形式化提交署名为 loning。",
+      "motivation": "共同归一化态使测试器之间的不相容性来自测量。规范 POVM 给出所需混合噪声的上界，原文询问允许任意测试器噪声时，无辅助系统测试器是否总达到该上界。",
+      "statement": "设 $Y$ 和 $X$ 分别为单步过程的有限维复输出和输入希尔伯特空间。任取 $X$ 上的密度矩阵 $\\rho$ 及 $Y$ 上的两个有限正算子值测量（POVM）$M=(M_a)_{a\\in J}$ 和 $N=(N_b)_{b\\in K}$。由命题 3，共享这一归一化态的无辅助系统测试器具有效应算子 $A_a=M_a\\otimes\\rho$ 和 $B_b=N_b\\otimes\\rho$。令 $r=\\operatorname{rank}\\rho$。由式（8b）的共轭公式，在支撑空间的坐标下，$Y\\otimes\\operatorname{supp}\\rho$ 上的规范 POVM 的效应算子为 $P_a=M_a\\otimes I_r$ 和 $Q_b=N_b\\otimes I_r$。\n\n对于每一对这样的测试器，第 VI.C 节所问的下列等式是否成立？\n\n$$\nR_{\\mathrm{t}}(A,B)=R_{\\mathrm{m}}(P,Q).\n$$",
+      "title": "具有共同归一化态的无辅助系统量子测试器，其鲁棒性是否等于规范 POVM 的鲁棒性？"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-225554-6C50-SedlakAncillaFreeTesterRobustnessEquality",
+  "review_scope": {
+    "boundary_cases": "Trace one forces positive rank. Arbitrary kernels are allowed and inverse-square-root conjugation is taken on the support. Rank one recovers Proposition 16. At weight zero the original pair itself must be compatible. At weight one the joint witness and its two marginals can supply all noise.",
+    "correspondence": {
+      "conclusion": "For every such pair, the least common noise weight for the tester pair equals the least common noise weight for their canonical POVMs, namely the families of effects M_a ⊗ I_r and N_b ⊗ I_r with r = rank ρ.",
+      "correspondence": "In orthonormal support coordinates, the inverse-square-root conjugation in Eq. (8b) sends M_a ⊗ ρ to M_a ⊗ I_r and likewise for N. A change of support basis conjugates every effect and every witness simultaneously and preserves positivity, normalization and both marginal equations. The finite-dimensional feasible weight sets are nonempty compact projections of bounded closed witness sets. Thus their real infima agree with the minima from Definitions 9 and 13.",
+      "definitions": "Definition 1 gives positive semidefinite tester effects summing to I_Y ⊗ σ with σ a density matrix. Proposition 3 gives the product characterization. Eq. (8b) and Definition 3 identify the canonical POVMs. Definition 6 specifies joint marginals and Definitions 8, 9 and 13 specify the mixing problems.",
+      "hypotheses": "The input, output and both outcome sets are finite and nonempty. Both signal testers have product effects with the same positive semidefinite trace-one state ρ and output POVMs M and N.",
+      "reviewer": "site-review-oMIq_U_zumgHpAvQqtjAwvaNDVXX9CnXm3N1q7ta08A",
+      "scope": "The question concerns finite-dimensional single-time-step ancilla-free testers with one common state. Proposition 15 supplies the common-state upper bound and Proposition 16 and Appendix I give the common pure-state equality. Section V.C asks about maximal incompatibility and orthogonality. Section VI.B, Appendix H and §VII.C address other optimization or saturation questions.",
+      "source_statement": "The last sentence after Proposition 16 in §VI.C, printed p. 11 of arXiv:1511.00976v2, asks whether tester and canonical POVM robustness agree for all ancilla-free testers. The first paragraph of §VI limits the comparison to two testers sharing a normalization state."
+    },
+    "dependencies": "Section II.A Definition 1, §II.B Proposition 1 and Definition 3, §II.C Proposition 3, §III.B Definition 6, §IV.B Definitions 8 and 9, and §VI.A Definition 13 supply the original definitions. Lean uses finite sums, matrix positivity, trace, Kronecker products, matrix rank and the real infimum.",
+    "domains": "The finite types y and x index orthonormal complex output and input coordinates. The finite types j and k label outcomes. The joint outcomes form the Cartesian product, and Fin ρ.rank indexes orthonormal coordinates of the support.",
+    "nonvacuity": "In every positive input dimension a rank-one projector is a density matrix, and placing the output identity at one outcome constructs a POVM for each nonempty outcome set. A joint witness concentrated at one outcome pair gives weight one. Positivity, trace and normalization bound each noise and joint effect, so closedness and projection give an attained minimum.",
+    "preparer": "site-publication-8d4cda91e4db9ecc9023d3640f619c3913ae1cf2",
+    "reviewer": "site-review-oMIq_U_zumgHpAvQqtjAwvaNDVXX9CnXm3N1q7ta08A",
+    "source_sha256": "d5c4a76add0f47e9b58c4bcb78dc8421f058e10ec1a8efc34d7452160a9fa0d0",
+    "target_digest": "e2943afd9bc774a614360163d5eeb83e2d5f33a5dac533f5964ef0b440b3aa9a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michal Sedlák",
+      "Daniel Reitzner",
+      "Giulio Chiribella",
+      "Mário Ziman"
+    ],
+    "locator": "arXiv:1511.00976v2, §VI.C, p. 11, final sentence after Proposition 16, ti_pra_07.tex line 807. The common normalization scope is stated at the start of §VI (line 758).",
+    "path": "README.md",
+    "prior_credit": "Sedlák, Reitzner, Chiribella and Ziman proved the common-state upper bound (Proposition 15) and equality in the pure common-state case (Proposition 16 and Appendix I). TrureTuring recorded the full partial-trace and compression argument in issue #23653 and formalized it in PR #23794 (commit attribution: loning). The cited Lean result treats arbitrary finite-dimensional common normalization states.",
+    "revision": "8d4cda91e4db9ecc9023d3640f619c3913ae1cf2",
+    "sha256": "d5c4a76add0f47e9b58c4bcb78dc8421f058e10ec1a8efc34d7452160a9fa0d0"
+  },
+  "source_digest": "d5c4a76add0f47e9b58c4bcb78dc8421f058e10ec1a8efc34d7452160a9fa0d0",
+  "sources": {
+    "README.md": {
+      "sha256": "d5c4a76add0f47e9b58c4bcb78dc8421f058e10ec1a8efc34d7452160a9fa0d0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.LinearAlgebra.Matrix.Kronecker\nimport Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.LinearAlgebra.Matrix.Rank\n\nopen scoped BigOperators ComplexOrder\n\n/-- A density matrix is positive semidefinite and has trace one. -/\ndef SedlakAncillaFree.IsDensity {x : Type} [Fintype x] (ρ : Matrix x x ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n/-- A tester has positive effects summing to the output identity tensored with a density matrix. -/\ndef SedlakAncillaFree.IsTester {y x j : Type} [Fintype y] [DecidableEq y]\n    [Fintype x] [Fintype j] (a : j → Matrix (y × x) (y × x) ℂ) : Prop :=\n  (∀ u, (a u).PosSemidef) ∧\n    ∃ σ : Matrix x x ℂ, IsDensity σ ∧ ∑ u, a u = Matrix.kronecker 1 σ\n\n/-- With separate tester noises, the two mixtures are marginals of one joint tester. -/\ndef SedlakAncillaFree.TesterCompatibleAt {y x j k : Type} [Fintype y] [DecidableEq y]\n    [Fintype x] [Fintype j] [Fintype k] (weight : ℝ)\n    (a : j → Matrix (y × x) (y × x) ℂ) (b : k → Matrix (y × x) (y × x) ℂ) : Prop :=\n  ∃ (e : j → Matrix (y × x) (y × x) ℂ) (f : k → Matrix (y × x) (y × x) ℂ)\n    (c : j × k → Matrix (y × x) (y × x) ℂ),\n    IsTester e ∧ IsTester f ∧ IsTester c ∧\n      (∀ u, ∑ v, c (u, v) = (1 - weight) • a u + weight • e u) ∧\n      (∀ v, ∑ u, c (u, v) = (1 - weight) • b v + weight • f v)\n\n/-- The infimum of the feasible tester noise weights in the unit interval. -/\nnoncomputable def SedlakAncillaFree.testerRobustness {y x j k : Type} [Fintype y] [DecidableEq y]\n    [Fintype x] [Fintype j] [Fintype k]\n    (a : j → Matrix (y × x) (y × x) ℂ) (b : k → Matrix (y × x) (y × x) ℂ) : ℝ :=\n  sInf {weight : ℝ | 0 ≤ weight ∧ weight ≤ 1 ∧ TesterCompatibleAt weight a b}\n\n/-- With separate POVM noises, the two mixtures are marginals of one joint POVM. -/\ndef SedlakAncillaFree.POVMCompatibleAt {z j k : Type} [Fintype z] [DecidableEq z]\n    [Fintype j] [Fintype k] (weight : ℝ)\n    (p : j → Matrix z z ℂ) (q : k → Matrix z z ℂ) : Prop :=\n  ∃ (e : j → Matrix z z ℂ) (f : k → Matrix z z ℂ) (g : j × k → Matrix z z ℂ),\n    ((∀ u, (e u).PosSemidef) ∧ ∑ u, e u = 1) ∧\n    ((∀ v, (f v).PosSemidef) ∧ ∑ v, f v = 1) ∧\n    ((∀ uv, (g uv).PosSemidef) ∧ ∑ uv, g uv = 1) ∧\n      (∀ u, ∑ v, g (u, v) = (1 - weight) • p u + weight • e u) ∧\n      (∀ v, ∑ u, g (u, v) = (1 - weight) • q v + weight • f v)\n\n/-- The infimum of the feasible POVM noise weights in the unit interval. -/\nnoncomputable def SedlakAncillaFree.povmRobustness {z j k : Type} [Fintype z] [DecidableEq z]\n    [Fintype j] [Fintype k] (p : j → Matrix z z ℂ) (q : k → Matrix z z ℂ) : ℝ :=\n  sInf {weight : ℝ | 0 ≤ weight ∧ weight ≤ 1 ∧ POVMCompatibleAt weight p q}\n\nopen SedlakAncillaFree\n\n/-- The equality from VI.C for ancilla-free testers with a common normalization state. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (y x j k : Type) [Fintype y] [DecidableEq y] [Fintype x] [DecidableEq x]\n    [Fintype j] [DecidableEq j] [Fintype k] [DecidableEq k]\n    [Nonempty y] [Nonempty x] [Nonempty j] [Nonempty k]\n    (ρ : Matrix x x ℂ) (m : j → Matrix y y ℂ) (n : k → Matrix y y ℂ),\n    IsDensity ρ → ((∀ u, (m u).PosSemidef) ∧ ∑ u, m u = 1) →\n    ((∀ v, (n v).PosSemidef) ∧ ∑ v, n v = 1) →\n      testerRobustness (fun u => Matrix.kronecker (m u) ρ)\n        (fun v => Matrix.kronecker (n v) ρ) =\n      povmRobustness (fun u => Matrix.kronecker (m u)\n        (1 : Matrix (Fin ρ.rank) (Fin ρ.rank) ℂ))\n        (fun v => Matrix.kronecker (n v) (1 : Matrix (Fin ρ.rank) (Fin ρ.rank) ℂ))\n",
+    "state": "preparing",
+    "target_digest": "e2943afd9bc774a614360163d5eeb83e2d5f33a5dac533f5964ef0b440b3aa9a"
+  },
+  "target_id": "proposition"
+}

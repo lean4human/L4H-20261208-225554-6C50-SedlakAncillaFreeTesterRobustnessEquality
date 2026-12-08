@@ -24,6 +24,30 @@
           "value": "该等式若成立，则可借助对应的测量来求一对无辅助系统过程测试器的鲁棒性。它回答了两项测试采用相同输入态时，允许任意测试器噪声能否降低所需混合权重。"
         }
       },
+      "review": {
+        "boundary_cases": "Trace one forces positive rank. Arbitrary kernels are allowed and inverse-square-root conjugation is taken on the support. Rank one recovers Proposition 16. At weight zero the original pair itself must be compatible. At weight one the joint witness and its two marginals can supply all noise.",
+        "correspondence": {
+          "conclusion": "For every such pair, the least common noise weight for the tester pair equals the least common noise weight for their canonical POVMs, namely the families of effects M_a ⊗ I_r and N_b ⊗ I_r with r = rank ρ.",
+          "correspondence": "In orthonormal support coordinates, the inverse-square-root conjugation in Eq. (8b) sends M_a ⊗ ρ to M_a ⊗ I_r and likewise for N. A change of support basis conjugates every effect and every witness simultaneously and preserves positivity, normalization and both marginal equations. The finite-dimensional feasible weight sets are nonempty compact projections of bounded closed witness sets. Thus their real infima agree with the minima from Definitions 9 and 13.",
+          "definitions": "Definition 1 gives positive semidefinite tester effects summing to I_Y ⊗ σ with σ a density matrix. Proposition 3 gives the product characterization. Eq. (8b) and Definition 3 identify the canonical POVMs. Definition 6 specifies joint marginals and Definitions 8, 9 and 13 specify the mixing problems.",
+          "hypotheses": "The input, output and both outcome sets are finite and nonempty. Both signal testers have product effects with the same positive semidefinite trace-one state ρ and output POVMs M and N.",
+          "reviewer": "site-review-oMIq_U_zumgHpAvQqtjAwvaNDVXX9CnXm3N1q7ta08A",
+          "scope": "The question concerns finite-dimensional single-time-step ancilla-free testers with one common state. Proposition 15 supplies the common-state upper bound and Proposition 16 and Appendix I give the common pure-state equality. Section V.C asks about maximal incompatibility and orthogonality. Section VI.B, Appendix H and §VII.C address other optimization or saturation questions.",
+          "source_statement": "The last sentence after Proposition 16 in §VI.C, printed p. 11 of arXiv:1511.00976v2, asks whether tester and canonical POVM robustness agree for all ancilla-free testers. The first paragraph of §VI limits the comparison to two testers sharing a normalization state."
+        },
+        "dependencies": "Section II.A Definition 1, §II.B Proposition 1 and Definition 3, §II.C Proposition 3, §III.B Definition 6, §IV.B Definitions 8 and 9, and §VI.A Definition 13 supply the original definitions. Lean uses finite sums, matrix positivity, trace, Kronecker products, matrix rank and the real infimum.",
+        "domains": "The finite types y and x index orthonormal complex output and input coordinates. The finite types j and k label outcomes. The joint outcomes form the Cartesian product, and Fin ρ.rank indexes orthonormal coordinates of the support.",
+        "evidence": {
+          "audit_sha256": "0307d8e1acca3068e93b5ac29830409e1b6ae4c8619fbf92eee4a79bd82f2f37",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f7844baf366e95a9722e9eed36975c41912c9a0695f7a8c0ed585fd496cdc8a"
+        },
+        "nonvacuity": "In every positive input dimension a rank-one projector is a density matrix, and placing the output identity at one outcome constructs a POVM for each nonempty outcome set. A joint witness concentrated at one outcome pair gives weight one. Positivity, trace and normalization bound each noise and joint effect, so closedness and projection give an attained minimum.",
+        "preparer": "site-publication-8d4cda91e4db9ecc9023d3640f619c3913ae1cf2",
+        "reviewer": "site-review-oMIq_U_zumgHpAvQqtjAwvaNDVXX9CnXm3N1q7ta08A",
+        "source_sha256": "d5c4a76add0f47e9b58c4bcb78dc8421f058e10ec1a8efc34d7452160a9fa0d0",
+        "target_digest": "e2943afd9bc774a614360163d5eeb83e2d5f33a5dac533f5964ef0b440b3aa9a"
+      },
       "source": {
         "authors": [
           "Michal Sedlák",
@@ -37,7 +61,7 @@
         "revision": "8d4cda91e4db9ecc9023d3640f619c3913ae1cf2",
         "sha256": "d5c4a76add0f47e9b58c4bcb78dc8421f058e10ec1a8efc34d7452160a9fa0d0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e2943afd9bc774a614360163d5eeb83e2d5f33a5dac533f5964ef0b440b3aa9a"
     }
   }
